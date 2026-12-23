@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import prerender from '@prerenderer/rollup-plugin'
 import { projectsMeta } from './src/data/projects.meta.js'
@@ -21,7 +21,18 @@ export const ROUTES = [
 // (its build image lacks Chrome's system libraries); set PRERENDER=true/false to force.
 const PRERENDER = process.env.PRERENDER ? process.env.PRERENDER === 'true' : !process.env.VERCEL
 
-export default defineConfig(({ command }) => ({
+export default defineConfig(({ command, mode }) => {
+  // The Vercel ↔ Supabase integration names its variables SUPABASE_URL /
+  // SUPABASE_ANON_KEY. Only these two public values are exposed to the browser.
+  const env = { ...loadEnv(mode, process.cwd(), ''), ...process.env }
+  const supabaseUrl = env.VITE_SUPABASE_URL || env.SUPABASE_URL || ''
+  const supabaseAnon = env.VITE_SUPABASE_ANON_KEY || env.SUPABASE_ANON_KEY || ''
+
+  return {
+  define: {
+    'import.meta.env.VITE_SUPABASE_URL': JSON.stringify(supabaseUrl),
+    'import.meta.env.VITE_SUPABASE_ANON_KEY': JSON.stringify(supabaseAnon),
+  },
   plugins: [
     react(),
     command === 'build' && PRERENDER &&
@@ -53,4 +64,5 @@ export default defineConfig(({ command }) => ({
       },
     },
   },
-}))
+}
+})
