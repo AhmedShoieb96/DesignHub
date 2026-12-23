@@ -1,0 +1,275 @@
+{
+ "projects": {
+  "teal-accent-apartment": [
+   "design/modern/B.jpg",
+   "design/modern/D.jpg",
+   "design/modern/A.jpg",
+   "design/modern/C.jpg",
+   "design/modern/H.jpg",
+   "design/modern/ب.jpg",
+   "design/modern/ت.jpg",
+   "design/modern/بي.jpg",
+   "sofra.jpg"
+  ],
+  "sage-blush-residence": [
+   "design/modern/11.jpg",
+   "design/modern/10.jpg",
+   "design/modern/2 (3).jpg",
+   "design/modern/9.jpg",
+   "design/modern/living.jpg",
+   "design/modern/rec2.jpg",
+   "design/modern/rec3.jpg",
+   "design/modern/rec5.jpg",
+   "design/modern/rec1.jpg",
+   "design/modern/rec6.jpg",
+   "design/modern/12.jpg"
+  ],
+  "modern-grey-apartment": [
+   "living.jpg",
+   "design/modern/10 (2).jpg",
+   "design/living/4 (3).jpg",
+   "design/living/6 (2).jpg",
+   "design/modern/3 (2).jpg",
+   "design/modern/2 (2).jpg",
+   "design/modern/4 (3).jpg",
+   "design/modern/8 (2).jpg",
+   "design/living/4 (2).jpg"
+  ],
+  "modern-master-suites": [
+   "sliderImages/MASTER1.jpg",
+   "design/modern/masterModern.jpg",
+   "design/modern/MASTER7.jpg",
+   "design/modern/4.jpg",
+   "design/modern/3 (4).jpg",
+   "design/modern/6 (3).jpg",
+   "design/modern/5 (3).jpg",
+   "design/modern/5.jpg",
+   "design/modern/7.jpg",
+   "design/modern/MASTER6.jpg",
+   "design/modern/MASTER3.jpg",
+   "design/modern/MASTER5.jpg",
+   "design/modern/8 (3).jpg"
+  ],
+  "childrens-rooms": [
+   "design/modern/1 (4).jpg",
+   "design/modern/2.jpg",
+   "design/modern/3.jpg",
+   "design/modern/childmoder.jpg",
+   "sliderImages/children.jpg",
+   "design/childroom/1.jpg",
+   "design/childroom/3.jpg",
+   "CHILDREN.jpg",
+   "sliderImages/dressing.jpg"
+  ],
+  "neoclassic-residence": [
+   "design/classic/1.jpg",
+   "design/classic/2.jpg",
+   "design/classic/3.jpg",
+   "design/classic/4.jpg",
+   "design/classic/5.jpg",
+   "design/classic/6.jpg",
+   "design/classic/7.jpg",
+   "design/classic/8.jpg",
+   "design/classic/9.jpg"
+  ],
+  "royal-reception": [
+   "design/classic/Recp/New folder (2)/107789738_148704416822806_967439613018503900_o.jpg",
+   "design/classic/Recp/New folder (2)/107815431_148704393489475_727296895581078042_o.jpg",
+   "design/classic/Recp/New folder (2)/107918078_148704376822810_5820255623365587782_o.jpg",
+   "design/classic/Recp/New folder (4)/3.jpg",
+   "design/classic/Recp/New folder (4)/4.jpg",
+   "design/classic/Recp/New folder (4)/6.jpg",
+   "design/classic/Recp/New folder (4)/7.jpg",
+   "design/classic/Recp/New folder (3)/1.jpg",
+   "design/classic/Recp/New folder (3)/4.jpg",
+   "design/classic/Recp/New folder (3)/5.jpg",
+   "design/classic/Recp/New folder (4)/1.jpg",
+   "sliderImages/reception.jpeg"
+  ],
+  "blush-classic-villa": [
+   "design/classic/Recp/New folder/1.jpg",
+   "design/classic/Recp/New folder/2.jpg",
+   "design/classic/Recp/New folder/3.jpg",
+   "design/classic/Recp/New folder/4.jpg",
+   "design/classic/Recp/New folder/5.jpg",
+   "design/classic/Recp/New folder/6.jpg",
+   "design/classic/Recp/New folder/7.jpg"
+  ],
+  "classic-master-bedrooms": [
+   "design/bedroom/1.jpg",
+   "design/classic/master bedroom/New folder (2)/1.jpg",
+   "design/classic/master bedroom/New folder/1.jpg",
+   "design/classic/master bedroom/New folder/2.jpg",
+   "design/classic/master bedroom/New folder/5.jpg",
+   "design/classic/master bedroom/New folder/6.jpg",
+   "design/classic/master bedroom/New folder (4)/IMG-20230208-WA0012.jpg",
+   "design/classic/master bedroom/New folder (4)/IMG-20230208-WA0014.jpg",
+   "design/classic/master bedroom/New folder (4)/IMG-20230208-WA0015.jpg",
+   "sliderImages/masterClassic.jpg",
+   "design/classic/dressing/New folder/11.jpg",
+   "design/classic/dressing/New folder/33.jpg",
+   "design/classic/dressing/New folder/44.jpg"
+  ],
+  "grand-entrances": [
+   "design/classic/مدخل/New folder/1.jpeg",
+   "design/classic/مدخل/New folder/FB_IMG_1618503511947.jpg",
+   "design/classic/مدخل/received_617183083380503.jpeg",
+   "design/classic/مدخل/received_777824476844368.jpeg",
+   "design/classic/مدخل/received_788005839087461.jpeg",
+   "sliderImages/madkhal.jpeg"
+  ],
+  "modern-kitchens": [
+   "design/مطابخ/1.jpg",
+   "design/مطابخ/2.jpg",
+   "design/مطابخ/3.jpg",
+   "design/مطابخ/4.jpg",
+   "design/مطابخ/rec10.jpg",
+   "design/مطابخ/rec7.jpg",
+   "design/مطابخ/rec8.jpg",
+   "design/مطابخ/rec9.jpg",
+   "design/ketchen/rec7.jpg"
+  ],
+  "walnut-classic-kitchen": [
+   "design/ketchen/received_1102295126978779.jpeg",
+   "design/ketchen/received_1500428047447270.jpeg",
+   "design/ketchen/received_739009377076656.jpeg",
+   "design/classic/مطبخ/received_1102295126978779.jpeg",
+   "design/classic/مطبخ/received_1754341911421039.jpeg"
+  ],
+  "bathrooms": [
+   "sliderImages/bath.jpg",
+   "design/modern/1 (5).jpg",
+   "design/modern/2 (5).jpg",
+   "design/modern/bath.jpg",
+   "design/modern/4 (5).jpg",
+   "design/modern/5 (4).jpg",
+   "design/modern/6 (4).jpg",
+   "design/bathroom/2.jpg",
+   "design/bathroom/3.jpg"
+  ],
+  "pet-hospital-clinic": [
+   "design/clinic/FB_IMG_1643908773416.jpg",
+   "design/clinic/FB_IMG_1643908777386.jpg",
+   "design/clinic/FB_IMG_1643908779890.jpg",
+   "design/clinic/FB_IMG_1643908785109.jpg",
+   "design/clinic/FB_IMG_1643908787073.jpg",
+   "design/clinic/FB_IMG_1643908791536.jpg",
+   "sliderImages/clinic.jpg"
+  ],
+  "coffee-house": [
+   "design/تجاري/2 (2).jpg",
+   "design/تجاري/3.jpeg",
+   "design/تجاري/5 (2).jpg",
+   "design/تجاري/6 (2).jpg",
+   "design/تجاري/7.jpg",
+   "design/تجاري/cafe.jpg",
+   "design/تجاري/8.jpg",
+   "sliderImages/cafe.jpg",
+   "design/تجاري/1.jpeg"
+  ],
+  "milky-dessert-shop": [
+   "design/تجاري/5.jpg",
+   "design/تجاري/bakry.jpg",
+   "design/تجاري/1.jpg",
+   "design/تجاري/3.jpg",
+   "design/تجاري/6.jpg",
+   "design/تجاري/2.jpg"
+  ],
+  "barbershop-kids-salon": [
+   "design/تجاري/11.jpg",
+   "design/تجاري/10 (2).jpg",
+   "design/تجاري/5 (4).jpg",
+   "design/تجاري/9 (2).jpg",
+   "design/تجاري/1 (3).jpg",
+   "design/تجاري/2 (4).jpg",
+   "design/تجاري/3 (3).jpg",
+   "design/تجاري/6 (4).jpg",
+   "design/تجاري/7 (3).jpg",
+   "design/تجاري/8 (3).jpg"
+  ],
+  "ac-showroom": [
+   "design/تجاري/1 (2).jpg",
+   "design/تجاري/2 (3).jpg",
+   "design/تجاري/4 (3).jpg",
+   "design/تجاري/5 (3).jpg",
+   "design/تجاري/6 (3).jpg",
+   "design/تجاري/commercial.jpg",
+   "design/تجاري/3 (2).jpg",
+   "design/تجاري/8 (2).jpg"
+  ],
+  "design-hub-office": [
+   "design/classic/واجهه/مكتبا/IMG-20231010-WA0001.jpg",
+   "design/classic/واجهه/مكتبا/behance_project_1675124368214.jpg",
+   "design/classic/واجهه/مكتبا/behance_project_1675124368445.jpg",
+   "design/classic/واجهه/مكتبا/behance_project_1675124368828.jpg",
+   "design/classic/واجهه/مكتبا/behance_project_1675124369102.jpg",
+   "design/classic/واجهه/مكتبا/IMG-20231010-WA0002.jpg"
+  ],
+  "classic-residential-facade": [
+   "design/classic/واجهه/1.jpg",
+   "design/classic/واجهه/2.jpg",
+   "sliderImages/exterior.jpg",
+   "design/classic/واجهه/واجهه/2.jpg"
+  ],
+  "modern-residential-buildings": [
+   "design/classic/واجهه/واجهه4/1.jpg",
+   "design/classic/واجهه/واجهه4/3.jpg",
+   "design/classic/واجهه/واجهه4/4.jpg",
+   "design/classic/واجهه/واجهه4/5.jpg",
+   "design/classic/واجهه/واجهه/3.jpg",
+   "design/classic/واجهه/واجهه/4.jpg",
+   "design/classic/واجهه/واجهه/5.jpg"
+  ],
+  "home-electricals-building": [
+   "design/classic/واجهه/واجهه2/FINAL 2.jpg",
+   "design/classic/واجهه/واجهه2/FINAL1.jpg",
+   "design/classic/واجهه/واجهه2/FINAL3.jpg"
+  ],
+  "el-baraka-furniture": [
+   "design/classic/واجهه/واجهه3/1.jpg",
+   "design/classic/واجهه/واجهه3/2.jpg",
+   "design/classic/واجهه/واجهه3/3.jpg"
+  ],
+  "gardens-landscape": [
+   "design/classic/واجهه/حديقة عامه/11.jpg",
+   "design/classic/واجهه/حديقة عامه/22.jpg",
+   "design/classic/واجهه/حديقة عامه/33.jpg",
+   "sliderImages/garden.jpg",
+   "design/classic/واجهه/واجهه4/6.jpg",
+   "design/classic/واجهه/واجهه4/7.jpg",
+   "design/classic/واجهه/واجهه4/8.jpg",
+   "design/classic/واجهه/واجهه4/2.jpg"
+  ],
+  "site-execution": [
+   "design/construction/6.jpeg",
+   "design/construction/4.jpeg",
+   "design/finishing/IMG-20240302-WA0020.jpg",
+   "Projects/finishing.jpeg",
+   "design/construction/7.jpeg",
+   "design/construction/8.jpeg",
+   "design/construction/1.jpeg",
+   "design/construction/2.jpeg",
+   "design/construction/3.jpeg",
+   "design/construction/5.jpeg"
+  ]
+ },
+ "site": {
+  "hero-1": "design/modern/B.jpg",
+  "hero-2": "design/modern/11.jpg",
+  "hero-3": "sliderImages/MASTER1.jpg",
+  "hero-4": "design/classic/Recp/New folder/1.jpg",
+  "about": "design/modern/MASTER6.jpg",
+  "team": "Projects/staffDesignHub.jpg",
+  "svc-interior": "design/living/6 (2).jpg",
+  "svc-finishing": "Projects/finishing.jpeg",
+  "svc-kitchens": "design/مطابخ/1.jpg",
+  "svc-turnkey": "Projects/2d.jpg",
+  "svc-exterior": "sliderImages/exterior.jpg",
+  "svc-supervision": "design/construction/4.jpeg",
+  "video-banner": "design/living/4 (3).jpg",
+  "lounge": "design/modern/living.jpg",
+  "blueprint": "Projects/2d.jpg",
+  "page-hero": "design/modern/D.jpg",
+  "contact-hero": "sharedHero.jpg"
+ }
+}

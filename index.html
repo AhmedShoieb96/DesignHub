@@ -1,13 +1,142 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" class="iconmaster"  type="image/svg+xml" href="../src/assets/images/" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Design Hub</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <!-- Primary Meta Tags (defaults — overridden per-route by <Seo /> component) -->
+    <meta
+      name="keywords"
+      content="تصميم داخلي, تشطيبات, تشطيب شقق, ديكور, مطابخ, حمامات, تصميم واجهات, لاندسكيب, تصميم 3D, شركة تشطيبات طنطا, ديزاين هب, interior design Egypt, finishing company Tanta, Design Hub"
+    />
+    <meta name="author" content="Design Hub" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow" />
+    <meta name="theme-color" content="#2f857b" />
+    <meta name="format-detection" content="telephone=yes" />
+    <meta name="geo.region" content="EG" />
+    <meta name="geo.placename" content="Egypt" />
+
+    <!-- Open Graph defaults that don't conflict per-route -->
+    <meta property="og:locale:alternate" content="en_US" />
+
+<!-- Favicons / PWA -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Performance: preconnect to expected origins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- Structured Data: Organization + LocalBusiness + WebSite -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://designhub.uno/#organization",
+            "name": "Design Hub",
+            "alternateName": "DesignHub",
+            "url": "https://designhub.uno/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://designhub.uno/logo.png",
+              "width": 512,
+              "height": 512
+            },
+            "foundingDate": "2020",
+            "founders": [
+              { "@type": "Person", "name": "Hesham Shoieb" },
+              { "@type": "Person", "name": "Nourhan Ahmed" },
+              { "@type": "Person", "name": "Mohamed Saied" }
+            ],
+            "sameAs": [
+              "https://www.facebook.com/100064127791316",
+              "https://www.instagram.com/designhub946/",
+              "https://www.behance.net/nourhanahmed1"
+            ],
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "telephone": "+20-106-845-3899",
+              "contactType": "customer service",
+              "email": "designhub042020@gmail.com",
+              "areaServed": "EG",
+              "availableLanguage": ["en", "ar"]
+            }
+          },
+          {
+            "@type": "HomeAndConstructionBusiness",
+            "@id": "https://designhub.uno/#localbusiness",
+            "name": "Design Hub",
+            "image": "https://designhub.uno/og-image.jpg",
+            "url": "https://designhub.uno/",
+            "telephone": "+20-106-845-3899",
+            "email": "designhub042020@gmail.com",
+            "priceRange": "$$",
+            "areaServed": { "@type": "Country", "name": "Egypt" },
+            "hasMap": "https://www.google.com/maps/search/?api=1&query=El%20Helw%20Street%2C%20Faculty%20of%20Commerce%2C%20Tanta%2C%20Gharbia%2C%20Egypt",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "El Helw Street, opposite the Faculty of Commerce, next to KFC",
+              "addressLocality": "Tanta",
+              "addressRegion": "Gharbia",
+              "addressCountry": "EG"
+            },
+            "openingHoursSpecification": [
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+                "opens": "09:00",
+                "closes": "18:00"
+              },
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": "Saturday",
+                "opens": "10:00",
+                "closes": "16:00"
+              }
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://designhub.uno/#website",
+            "url": "https://designhub.uno/",
+            "name": "Design Hub",
+            "publisher": { "@id": "https://designhub.uno/#organization" },
+            "inLanguage": ["ar", "en"]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- SEO fallback content for crawlers that do not execute JavaScript -->
+      <noscript>
+        <h1>Design Hub — Interior, Exterior & Construction Design Studio in Egypt</h1>
+        <p>
+          Design Hub is an Egyptian design and construction studio specializing in interior design,
+          exterior design, 3D visualization, architectural rendering, and complete construction
+          services. Founded in 2020 by Hesham Shoieb, Nourhan Ahmed, and Mohamed Saied. With 8+
+          years of experience and 150+ delivered projects, we transform spaces into extraordinary
+          environments.
+        </p>
+        <p>
+          Contact us: <a href="tel:+201068453899">+20 106 845 3899</a> ·
+          <a href="mailto:designhub042020@gmail.com">designhub042020@gmail.com</a>
+        </p>
+        <nav>
+          <a href="/">Home</a> · <a href="/about">About</a> · <a href="/services">Services</a> ·
+          <a href="/portfolio">Portfolio</a> · <a href="/videos">Videos</a> · <a href="/contact">Contact</a>
+        </nav>
+        <p>Please enable JavaScript to view the full Design Hub experience.</p>
+      </noscript>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

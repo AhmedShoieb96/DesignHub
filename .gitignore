@@ -23,4 +23,11 @@ dist-ssr
 *.sln
 *.sw?
 src/assets/videos/Stad-Apartment-Promo.mp4
-src/assets/videos/Stad-Apartment-Promo.mp4
+
+# Build archives, env files, Vercel
+dist.zip
+*.zip
+.env
+.env.*
+!.env.example
+.vercel
