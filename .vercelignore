@@ -1,0 +1,8 @@
+dist
+dist.zip
+*.zip
+src/assets/images
+src/assets/videos
+.claude
+.env
+.env.local

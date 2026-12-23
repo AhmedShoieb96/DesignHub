@@ -31,3 +31,4 @@ dist.zip
 .env.*
 !.env.example
 .vercel
+.env*
