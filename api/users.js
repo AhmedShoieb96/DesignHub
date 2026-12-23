@@ -1,0 +1,105 @@
+// Vercel serverless function: manage dashboard users.
+//   GET    /api/users                 → list dashboard users
+//   POST   /api/users  {email, password} → create a user (or grant access to an existing one)
+//   DELETE /api/users?email=…         → remove a user
+// Every request must carry the caller's Supabase access token
+// (Authorization: Bearer …) and the caller must be in public.admins.
+// The service-role key stays on the server.
+
+const URL_ = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL
+const ANON = process.env.SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_ANON_KEY
+const SERVICE = process.env.SUPABASE_SERVICE_ROLE_KEY
+
+const svc = { apikey: SERVICE, Authorization: `Bearer ${SERVICE}`, 'Content-Type': 'application/json' }
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+async function sb(path, init = {}) {
+  const r = await fetch(`${URL_}${path}`, { ...init, headers: { ...svc, ...(init.headers || {}) } })
+  const text = await r.text()
+  let body = null
+  try { body = text ? JSON.parse(text) : null } catch { body = text }
+  return { ok: r.ok, status: r.status, body }
+}
+
+const listAdmins = async () => (await sb('/rest/v1/admins?select=email&order=email')).body?.map((r) => r.email) || []
+
+async function findAuthUser(email) {
+  for (let page = 1; page <= 20; page++) {
+    const { body } = await sb(`/auth/v1/admin/users?page=${page}&per_page=200`)
+    const users = body?.users || []
+    const hit = users.find((u) => u.email?.toLowerCase() === email)
+    if (hit || users.length < 200) return hit || null
+  }
+  return null
+}
+
+export default async function handler(req, res) {
+  res.setHeader('Cache-Control', 'no-store')
+  const fail = (status, error) => res.status(status).json({ error })
+
+  if (!URL_ || !ANON || !SERVICE) return fail(500, 'إعدادات Supabase ناقصة على السيرفر')
+
+  // Who is calling?
+  const token = (req.headers.authorization || '').replace(/^Bearer\s+/i, '')
+  if (!token) return fail(401, 'سجّل الدخول الأول')
+  const me = await fetch(`${URL_}/auth/v1/user`, { headers: { apikey: ANON, Authorization: `Bearer ${token}` } })
+  if (!me.ok) return fail(401, 'انتهت الجلسة، سجّل الدخول تاني')
+  const caller = (await me.json()).email?.toLowerCase()
+  const admins = await listAdmins()
+  if (!caller || !admins.includes(caller)) return fail(403, 'مش مسموح لك')
+
+  try {
+    if (req.method === 'GET') {
+      const users = await Promise.all(
+        admins.map(async (email) => {
+          const u = await findAuthUser(email)
+          return { email, created_at: u?.created_at || null, last_sign_in_at: u?.last_sign_in_at || null, me: email === caller }
+        })
+      )
+      return res.status(200).json({ users })
+    }
+
+    if (req.method === 'POST') {
+      const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : req.body || {}
+      const email = String(body.email || '').trim().toLowerCase()
+      const password = String(body.password || '')
+      if (!EMAIL_RE.test(email)) return fail(400, 'الإيميل مش صحيح')
+      if (admins.includes(email)) return fail(409, 'المستخدم ده موجود بالفعل')
+
+      let created = false
+      if (!(await findAuthUser(email))) {
+        if (password.length < 8) return fail(400, 'كلمة المرور لازم تكون 8 حروف على الأقل')
+        const r = await sb('/auth/v1/admin/users', {
+          method: 'POST',
+          body: JSON.stringify({ email, password, email_confirm: true }),
+        })
+        if (!r.ok) return fail(400, r.body?.msg || r.body?.message || 'تعذّر إنشاء المستخدم')
+        created = true
+      }
+      const ins = await sb('/rest/v1/admins', {
+        method: 'POST',
+        headers: { Prefer: 'resolution=ignore-duplicates,return=minimal' },
+        body: JSON.stringify({ email }),
+      })
+      if (!ins.ok) return fail(500, 'تعذّر إضافة الصلاحية')
+      return res.status(201).json({ email, created })
+    }
+
+    if (req.method === 'DELETE') {
+      const email = String(req.query?.email || '').trim().toLowerCase()
+      if (!admins.includes(email)) return fail(404, 'المستخدم مش موجود')
+      if (email === caller) return fail(400, 'مينفعش تحذف حسابك انت')
+      if (admins.length <= 1) return fail(400, 'لازم يفضل مستخدم واحد على الأقل')
+
+      await sb(`/rest/v1/admins?email=eq.${encodeURIComponent(email)}`, { method: 'DELETE' })
+      const u = await findAuthUser(email)
+      if (u) await sb(`/auth/v1/admin/users/${u.id}`, { method: 'DELETE' })
+      return res.status(200).json({ email })
+    }
+
+    res.setHeader('Allow', 'GET, POST, DELETE')
+    return fail(405, 'Method not allowed')
+  } catch (e) {
+    return fail(500, e.message || 'حصل خطأ')
+  }
+}

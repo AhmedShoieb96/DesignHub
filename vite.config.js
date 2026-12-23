@@ -24,16 +24,13 @@ const PRERENDER = process.env.PRERENDER ? process.env.PRERENDER === 'true' : !pr
 
 export default defineConfig(({ command, mode }) => {
   // The Vercel ↔ Supabase integration names its variables SUPABASE_URL /
-  // SUPABASE_ANON_KEY. Only these two public values are exposed to the browser.
+  // SUPABASE_ANON_KEY. Copy only these two public values to the VITE_ names that
+  // the browser bundle reads (Vite picks VITE_* up from process.env).
   const env = { ...loadEnv(mode, process.cwd(), ''), ...process.env }
-  const supabaseUrl = env.VITE_SUPABASE_URL || env.SUPABASE_URL || ''
-  const supabaseAnon = env.VITE_SUPABASE_ANON_KEY || env.SUPABASE_ANON_KEY || ''
+  process.env.VITE_SUPABASE_URL ||= env.VITE_SUPABASE_URL || env.SUPABASE_URL || ''
+  process.env.VITE_SUPABASE_ANON_KEY ||= env.VITE_SUPABASE_ANON_KEY || env.SUPABASE_ANON_KEY || ''
 
   return {
-  define: {
-    'import.meta.env.VITE_SUPABASE_URL': JSON.stringify(supabaseUrl),
-    'import.meta.env.VITE_SUPABASE_ANON_KEY': JSON.stringify(supabaseAnon),
-  },
   plugins: [
     react(),
     // index.html uses %SITE_URL% so the address lives in one place (src/data/site.js)

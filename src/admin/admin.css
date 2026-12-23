@@ -322,3 +322,23 @@ textarea.adm-input { resize: vertical; line-height: 1.7; }
 .adm-steps { padding-inline-start: 20px; margin: 16px 0 0; display: flex; flex-direction: column; gap: 10px; list-style: decimal; font-size: 0.92rem; }
 .adm-steps a { color: var(--a-teal); font-weight: 700; }
 .adm-steps code { background: var(--a-teal-l); color: var(--a-teal-d); padding: 1px 6px; border-radius: 6px; font-size: 0.85em; }
+
+/* ---------- Account & users ---------- */
+.adm-pass { position: relative; }
+.adm-pass .adm-input { padding-inline-end: 42px; }
+.adm-pass__eye { position: absolute; inset-block: 0; inset-inline-end: 6px; display: grid; place-items: center; width: 32px; border: 0; background: none; color: var(--a-muted); cursor: pointer; }
+.adm-pass__eye:hover { color: var(--a-teal); }
+.adm-pass-row { display: flex; gap: 8px; }
+.adm-pass-row .adm-pass { flex: 1; }
+.adm-form-error { margin: 0; padding: 10px 14px; border-radius: 10px; background: #fdeeee; color: var(--a-danger); font-size: 0.88rem; font-weight: 600; }
+.adm-users { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.adm-user { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border: 1px solid var(--a-line); border-radius: 12px; }
+.adm-user__avatar { display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 50%; background: var(--a-teal-l); color: var(--a-teal-d); font-weight: 800; }
+.adm-user__body { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.adm-user__body strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: start; color: var(--a-ink); }
+.adm-user__body small { color: var(--a-muted); font-size: 0.8rem; }
+.adm-created { margin-top: 18px; padding: 14px 16px; border-radius: 12px; background: var(--a-teal-l); color: var(--a-teal-d); }
+.adm-created p { margin: 0 0 10px; }
+.adm-created__row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.adm-created__row code { padding: 6px 10px; border-radius: 8px; background: #fff; color: var(--a-ink); font-size: 0.9rem; }
+@media (max-width: 560px) { .adm-user { flex-wrap: wrap; } .adm-pass-row { flex-direction: column; } }

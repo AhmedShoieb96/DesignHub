@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { NavLink, Route, Routes, Navigate, Link } from 'react-router-dom'
 import {
   LayoutDashboard, House, FolderKanban, Wrench, MessageSquareQuote, Users, Type, Settings,
-  LogOut, ExternalLink, Save, Undo2, Loader2, Menu, X, CheckCircle2, AlertCircle,
+  LogOut, ExternalLink, UserCog, Save, Undo2, Loader2, Menu, X, CheckCircle2, AlertCircle,
 } from 'lucide-react'
 import { supabase, DEMO } from './lib'
 import { hasSupabase } from '../content/supabase'
@@ -18,6 +18,7 @@ import TestimonialsEditor from './pages/TestimonialsEditor'
 import TeamEditor from './pages/TeamEditor'
 import TextsEditor from './pages/TextsEditor'
 import SettingsEditor from './pages/SettingsEditor'
+import AccountPage from './pages/AccountPage'
 import { Login, Setup, NotAllowed } from './pages/Auth'
 import './admin.css'
 
@@ -30,6 +31,7 @@ const NAV = [
   { to: 'team', label: 'المؤسسون', icon: Users },
   { to: 'texts', label: 'نصوص الموقع', icon: Type },
   { to: 'settings', label: 'التواصل والإعدادات', icon: Settings },
+  { to: 'account', label: 'الحساب والمستخدمين', icon: UserCog },
 ]
 
 export default function AdminApp() {
@@ -159,6 +161,7 @@ function Shell({ email }) {
               <Route path='team' element={<TeamEditor />} />
               <Route path='texts' element={<TextsEditor />} />
               <Route path='settings' element={<SettingsEditor />} />
+              <Route path='account' element={<AccountPage email={email} />} />
               <Route path='*' element={<Navigate to='/admin' replace />} />
             </Routes>
           )}
