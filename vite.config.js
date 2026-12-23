@@ -2,6 +2,7 @@ import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import prerender from '@prerenderer/rollup-plugin'
 import { projectsMeta } from './src/data/projects.meta.js'
+import { SITE_URL } from './src/data/site.js'
 
 const SERVICE_SLUGS = ['turnkey', 'kitchens-bathrooms', 'interior-design', 'finishing', 'exterior-design', 'supervision']
 
@@ -35,6 +36,8 @@ export default defineConfig(({ command, mode }) => {
   },
   plugins: [
     react(),
+    // index.html uses %SITE_URL% so the address lives in one place (src/data/site.js)
+    { name: 'site-url', transformIndexHtml: (html) => html.replaceAll('%SITE_URL%', SITE_URL) },
     command === 'build' && PRERENDER &&
       prerender({
         routes: ROUTES,

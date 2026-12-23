@@ -6,6 +6,7 @@ import { PageHead, Card, Field, Bi, Toggle, Gallery, Btn } from '../ui'
 import { slugify } from '../lib'
 import { CATEGORIES } from '../../content/defaults'
 import { catLabel } from './ProjectsList'
+import { SITE_URL } from '../../data/site'
 
 const blank = (slug) => ({
   slug,
@@ -96,7 +97,7 @@ export default function ProjectEditor() {
               <Toggle label='إخفاء من الموقع' desc='يفضل محفوظ هنا بس مش ظاهر للزوار.' checked={p.hidden} onChange={(hidden) => set({ hidden })} />
               <Bi label='الطابع' value={p.style} onChange={(style) => set({ style })} />
               <Bi label='نطاق العمل' value={p.scope} onChange={(scope) => set({ scope })} />
-              <Field label='رابط المشروع (slug)' hint={`designhub.uno/portfolio/${p.slug}`}>
+              <Field label='رابط المشروع (slug)' hint={`${SITE_URL.replace(/^https?:\/\//, '')}/portfolio/${p.slug}`}>
                 <input
                   key={p.slug}
                   className='adm-input'

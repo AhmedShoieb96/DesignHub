@@ -1,8 +1,9 @@
-// Regenerates public/sitemap.xml from the site routes. Runs before every build.
+// Regenerates public/sitemap.xml and public/robots.txt from the site routes and
+// SITE_URL (src/data/site.js). Runs before every build.
 import { writeFileSync } from 'node:fs'
 import { projectsMeta } from '../src/data/projects.meta.js'
+import { SITE_URL as SITE } from '../src/data/site.js'
 
-const SITE = 'https://designhub.uno'
 const services = ['turnkey', 'kitchens-bathrooms', 'interior-design', 'finishing', 'exterior-design', 'supervision']
 const today = new Date().toISOString().slice(0, 10)
 
@@ -25,4 +26,8 @@ ${urls
 </urlset>
 `
 writeFileSync(new URL('../public/sitemap.xml', import.meta.url), xml)
-console.log(`sitemap.xml: ${urls.length} urls`)
+writeFileSync(
+  new URL('../public/robots.txt', import.meta.url),
+  `User-agent: *\nAllow: /\nDisallow: /admin\n\nSitemap: ${SITE}/sitemap.xml\n`
+)
+console.log(`sitemap.xml: ${urls.length} urls · robots.txt → ${SITE}`)

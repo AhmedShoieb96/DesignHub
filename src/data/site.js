@@ -1,4 +1,7 @@
-export const SITE_URL = 'https://designhub.uno'
+// The site's public address: used for canonical links, the sitemap, robots.txt,
+// social previews and structured data. When the own domain is bought, change it
+// here (e.g. 'https://designhub.uno') and push — everything else follows.
+export const SITE_URL = 'https://designhub-eg.vercel.app'
 
 export const contact = {
   phone: '+20 106 845 3899',
