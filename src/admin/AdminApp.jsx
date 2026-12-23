@@ -20,23 +20,26 @@ import TextsEditor from './pages/TextsEditor'
 import SettingsEditor from './pages/SettingsEditor'
 import AccountPage from './pages/AccountPage'
 import { Login, Setup, NotAllowed } from './pages/Auth'
+import { AccessProvider, Guard, useAccess } from './access'
 import './admin.css'
 
+// `page` = permission id (see access.jsx); items without one are open to every user.
 const NAV = [
   { to: '', end: true, label: 'نظرة عامة', icon: LayoutDashboard },
-  { to: 'home', label: 'الصفحة الرئيسية والصور', icon: House },
-  { to: 'projects', label: 'المشاريع', icon: FolderKanban },
-  { to: 'services', label: 'الخدمات', icon: Wrench },
-  { to: 'testimonials', label: 'آراء العملاء', icon: MessageSquareQuote },
-  { to: 'team', label: 'المؤسسون', icon: Users },
-  { to: 'texts', label: 'نصوص الموقع', icon: Type },
-  { to: 'settings', label: 'التواصل والإعدادات', icon: Settings },
+  { to: 'home', page: 'home', label: 'الصفحة الرئيسية والصور', icon: House },
+  { to: 'projects', page: 'projects', label: 'المشاريع', icon: FolderKanban },
+  { to: 'services', page: 'services', label: 'الخدمات', icon: Wrench },
+  { to: 'testimonials', page: 'testimonials', label: 'آراء العملاء', icon: MessageSquareQuote },
+  { to: 'team', page: 'team', label: 'المؤسسون', icon: Users },
+  { to: 'texts', page: 'texts', label: 'نصوص الموقع', icon: Type },
+  { to: 'settings', page: 'settings', label: 'التواصل والإعدادات', icon: Settings },
   { to: 'account', label: 'الحساب والمستخدمين', icon: UserCog },
 ]
 
 export default function AdminApp() {
   const [session, setSession] = useState(undefined)
-  const [isAdmin, setIsAdmin] = useState(null)
+  // null = checking, false = not allowed, { role, pages } = allowed
+  const [access, setAccess] = useState(null)
 
   useEffect(() => {
     const prev = { dir: document.documentElement.dir, lang: document.documentElement.lang }
@@ -57,31 +60,39 @@ export default function AdminApp() {
   }, [])
 
   useEffect(() => {
-    if (!session || DEMO) { setIsAdmin(null); return }
+    if (!session || DEMO) { setAccess(null); return }
     supabase
       .from('admins')
-      .select('email')
+      .select('role,pages')
       .eq('email', session.user.email)
       .maybeSingle()
-      .then(({ data, error }) => setIsAdmin(!error && !!data))
+      .then(({ data, error }) => setAccess(!error && data ? { role: data.role || 'admin', pages: data.pages || [] } : false))
   }, [session])
 
-  if (DEMO) return <AdminStore><Shell email='demo@local' /></AdminStore>
+  if (DEMO) {
+    // ?demo&role=editor&pages=projects,texts previews the editor view
+    const q = new URLSearchParams(window.location.search)
+    const demoAccess = q.get('role') === 'editor' ? { role: 'editor', pages: (q.get('pages') || '').split(',').filter(Boolean) } : { role: 'admin', pages: [] }
+    return <AccessProvider value={demoAccess}><AdminStore><Shell email='demo@local' /></AdminStore></AccessProvider>
+  }
   if (!hasSupabase) return <Setup />
-  if (session === undefined || (session && isAdmin === null)) return <div className='adm-boot'><Loader2 className='adm-spin' /></div>
+  if (session === undefined || (session && access === null)) return <div className='adm-boot'><Loader2 className='adm-spin' /></div>
   if (!session) return <Login />
-  if (!isAdmin) return <NotAllowed email={session.user.email} />
+  if (!access) return <NotAllowed email={session.user.email} />
 
   return (
-    <AdminStore>
-      <Shell email={session.user.email} />
-    </AdminStore>
+    <AccessProvider value={access}>
+      <AdminStore>
+        <Shell email={session.user.email} />
+      </AdminStore>
+    </AccessProvider>
   )
 }
 
 function Shell({ email }) {
   const { status, dirty, save, discard, toast, updatedAt } = useStore()
   const [menu, setMenu] = useState(false)
+  const { can, role } = useAccess()
 
   // Ctrl/Cmd + S saves.
   useEffect(() => {
@@ -103,9 +114,9 @@ function Shell({ email }) {
           </span>
         </Link>
         <nav className='adm-side__nav'>
-          {NAV.map(({ to, end, label, icon: Icon }) => (
+          {NAV.filter((n) => !n.page || can(n.page)).map(({ to, end, label, icon: Icon }) => (
             <NavLink key={to} to={to ? `/admin/${to}` : '/admin'} end={end} className='adm-side__link' onClick={() => setMenu(false)}>
-              <Icon size={19} aria-hidden='true' /> {label}
+              <Icon size={19} aria-hidden='true' /> {to === 'account' && role !== 'admin' ? 'حسابي' : label}
             </NavLink>
           ))}
         </nav>
@@ -116,7 +127,9 @@ function Shell({ email }) {
           <button type='button' className='adm-side__link' onClick={() => (DEMO ? sessionStorage.removeItem('dh-demo') : supabase.auth.signOut())}>
             <LogOut size={18} /> تسجيل الخروج
           </button>
-          <small className='adm-side__email' dir='ltr'>{email}</small>
+          <small className='adm-side__email'>
+            <span dir='ltr'>{email}</span> · {role === 'admin' ? 'مدير' : 'محرر'}
+          </small>
         </div>
       </aside>
       {menu && <div className='adm-scrim' onClick={() => setMenu(false)} />}
@@ -153,14 +166,14 @@ function Shell({ email }) {
           ) : (
             <Routes>
               <Route index element={<Overview />} />
-              <Route path='home' element={<HomeEditor />} />
-              <Route path='projects' element={<ProjectsList />} />
-              <Route path='projects/:slug' element={<ProjectEditor />} />
-              <Route path='services' element={<ServicesEditor />} />
-              <Route path='testimonials' element={<TestimonialsEditor />} />
-              <Route path='team' element={<TeamEditor />} />
-              <Route path='texts' element={<TextsEditor />} />
-              <Route path='settings' element={<SettingsEditor />} />
+              <Route path='home' element={<Guard page='home'><HomeEditor /></Guard>} />
+              <Route path='projects' element={<Guard page='projects'><ProjectsList /></Guard>} />
+              <Route path='projects/:slug' element={<Guard page='projects'><ProjectEditor /></Guard>} />
+              <Route path='services' element={<Guard page='services'><ServicesEditor /></Guard>} />
+              <Route path='testimonials' element={<Guard page='testimonials'><TestimonialsEditor /></Guard>} />
+              <Route path='team' element={<Guard page='team'><TeamEditor /></Guard>} />
+              <Route path='texts' element={<Guard page='texts'><TextsEditor /></Guard>} />
+              <Route path='settings' element={<Guard page='settings'><SettingsEditor /></Guard>} />
               <Route path='account' element={<AccountPage email={email} />} />
               <Route path='*' element={<Navigate to='/admin' replace />} />
             </Routes>

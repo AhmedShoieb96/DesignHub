@@ -1,6 +1,6 @@
 -- =============================================================
 -- Design Hub dashboard — Supabase setup
--- Run once in Supabase → SQL Editor → New query → Run.
+-- Run once in Supabase → SQL Editor → New query → Run, then run roles.sql.
 -- Before running: replace YOUR_EMAIL@example.com (last line) with the
 -- email you will log in to the dashboard with.
 -- =============================================================
